@@ -2,21 +2,13 @@
 [![Open in Codespaces](https://classroom.github.com/assets/launch-codespace-2972f46106e565e64193e422d61a12cf1da4916b45550586e14ef0a7c637dd04.svg)](https://classroom.github.com/open-in-codespaces?assignment_repo_id=21280645)
 
 # Waveform 
- > Authors: [Sangeet Barkataki](https://github.com/SangeetBarkataki10)
+Authors: [Sangeet Barkataki](https://github.com/SangeetBarkataki10)
 
 ## Project Description
- > Your project description should summarize the project you are proposing. Be sure to include:
- > * Why is it important or interesting to you?
- > * What languages/tools/technologies do you plan to use? (This list may change over the course of the project)
- > * What will be the input/output of your project?
- > * What are the features that the project provides?
- > This description should be in enough detail that the TA/instructor can determine the complexity of the project and if it is sufficient for the team members to complete in the time allotted. 
- > 
- > You also need to set up an empty project board using GitHub projects (board view with columns for a scrum board). Make sure you add the board under your project repository. You should also add a `Product Backlog` and an `In testing` column. Please also rename the `TODO` column to `Sprint Backlog` and the `In Progress` column to `In Development`. All columns should be in the right order.
 
-Waveform is a web app that visualizes music using Python and C++ to analyze audio files and JavaScript libraries for visually representing the sound based on key audiometrics.
+Waveform is a web app that visualizes music using Python and C++ to analyze audio files and JavaScript libraries for visually representing a song based on key audiometrics.
 
-We enjoy engaging visuals with our music, from YouTube visualizers to Spotify canvases, especially in party settings. On a more technical side though, integrating Python and C++ together piques our interest and is directly relevant to us, as it gives us insight into how several companies use C++ to help Python apps run fasfter in performance-dependent contexts while introducing languages very commonly used in big tech corporations like the MAANG+ companies.
+We enjoy engaging visuals with our music, from YouTube visualizers to Spotify canvases, especially in party settings. On a more technical side though, integrating Python and C++ together piques our interest and is directly relevant to us, as it gives us insight into how several companies use C++ to help Python apps run faster in performance-dependent contexts while introducing languages very commonly used in big tech corporations like the MAANG+ companies. Similarly, an overwhelming majority of apps are deployed as websites, so developing a web app will give us industry-relevant experience.
 
 For this app, our backend will make strong use of Python and both already-available and custom-made C++ wrappers like librosa for the most complex audio analysis, libsndfile for low-level audio I/O analysis and pybind11 to help fully wrap the custom wrappers to integrate and interact with our Python. For the front end we'll be using TailwindCSS and React as the base of our UI and integrate D3.js and other relevant JavaScript libraries to render and display our audio visualizers. Essentially, this app will take audio files as input and output animations that visually represent key features of the audio (i.e. volume, spectral gain, EQ).
 
