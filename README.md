@@ -14,7 +14,6 @@ For this app, our backend will make strong use of Python and both already-availa
 
 To execute this, the app's features will be displayed on a deployed web app. The web app itself will consist of two pages, the upload page and the visualize page. On the upload page, there will be a brief description of what Waveform does along with an upload box where acceptable audio files can be uploaded through. From there, our backend will take in the audio file as its input and the Python and C++ wrappers will run basia analysis and spectral analysis on the given audio file, looking for metrics like LF volume and EQ, and will generate output files that D3.js can take in to render a live animated visualizer on the visualize page.
 
-> Finally, one member from your team needs to submit the Project Group Signups form (link available on Canvas) to provide a link to your team's project repository before the deadline for this porposal phase.
  > ## Phase II
  > In addition to completing the "User Interface Specification" and "Class Diagram" sections below, you will need to:
  > * Create an "Epic" (note) for each feature. Place these epics in the `Product Backlog` column
