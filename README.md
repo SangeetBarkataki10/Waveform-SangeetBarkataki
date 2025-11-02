@@ -31,7 +31,7 @@ To execute this, the app's features will be displayed on a deployed web app. The
 
 ### Navigation Diagram
 [Waveform Nav Diagram (LucidChart)](https://lucid.app/lucidchart/a964d539-d76e-471f-b29e-9d097bf4b974/edit?invitationId=inv_1fb1f032-a300-4910-9054-4448158102b7&page=0_0#)
-> Draw a diagram illustrating how the user can navigate from one screen to another. Here is an [example](https://creately.com/diagram/example/ikfqudv82/user-navigation-diagram-classic?r=v). Nodes represent the different screens in your program and arrows represent the way to navigate from one screen to another. It can be useful to label each symbol that represents a screen so that you can reference the screens in the next section or the rest of the document if necessary. Give a brief description of what the diagram represents.
+![Navigation Diagram](img/NavigationDiagram.png "Waveform Navigation Diagram")
 
 ### Screen Layouts
 [Waveform Screen Layout (Figma)](https://www.figma.com/design/xnYYNS2fljc9DG2gnuztQB/Waveform-UI--CS100?t=xeIFNvRT6gUrFGpP-1)
