@@ -31,6 +31,7 @@ To execute this, the app's features will be displayed on a deployed web app. The
 
 ### Navigation Diagram
 [Waveform Nav Diagram (LucidChart)](https://lucid.app/lucidchart/a964d539-d76e-471f-b29e-9d097bf4b974/edit?invitationId=inv_1fb1f032-a300-4910-9054-4448158102b7&page=0_0#)
+
 ![Navigation Diagram](img/NavigationDiagram.png "Waveform Navigation Diagram")
 
 ### Screen Layouts
