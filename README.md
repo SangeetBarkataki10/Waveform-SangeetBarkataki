@@ -30,12 +30,15 @@ To execute this, the app's features will be displayed on a deployed web app. The
  > Include a navigation diagram for your screens and the layout of each of those screens as desribed below. For all the layouts/diagrams, you can use any tool such as PowerPoint or a drawing program. (Specification requirement is adapted from the User Interface Design Document Template of CMSC 345 at the University of Maryland Global Campus)
 
 ### Navigation Diagram
+[Waveform Nav Diagram (LucidChart)](https://lucid.app/lucidchart/a964d539-d76e-471f-b29e-9d097bf4b974/edit?invitationId=inv_1fb1f032-a300-4910-9054-4448158102b7&page=0_0#)
 > Draw a diagram illustrating how the user can navigate from one screen to another. Here is an [example](https://creately.com/diagram/example/ikfqudv82/user-navigation-diagram-classic?r=v). Nodes represent the different screens in your program and arrows represent the way to navigate from one screen to another. It can be useful to label each symbol that represents a screen so that you can reference the screens in the next section or the rest of the document if necessary. Give a brief description of what the diagram represents.
 
 ### Screen Layouts
+[Waveform Screen Layout (Figma)](https://www.figma.com/design/xnYYNS2fljc9DG2gnuztQB/Waveform-UI--CS100?t=xeIFNvRT6gUrFGpP-1)
 > Include the layout of each of your screens. The layout should describe the screen’s major components such as menus and prompts for user inputs and expected output, or any graphical user interface components if applicable (e.g. buttons, text boxes, etc). Explain what is on the layout, and the purpose of each menu item, button, etc. If many screens share the same layout, start by describing the general layout and then list the screens that will be using that layout and the differences between each of them.
 
 ## Class Diagram
+[Waveform UML (LucidChart)](https://lucid.app/lucidchart/ac018018-2964-4fc7-8294-9f719fe396bd/edit?view_items=5if4HCROuQ4q%2C5if4Dl9sKnQ9%2C5if4W~7.JVb8%2C5if4YGjlYFtW%2C5if4xlPuTF7T%2C5if4St38v7UW%2C5if4uJ2UMa~I%2C5if427BAXIo5%2C5if4iFVRtA2b%2C5if4R1wWoOmL%2C5if490tXIJhc%2C5if4Yj4uezT7%2C5if4qseplPJu%2C5if4QrxwGB9y%2C5if4WUlidc7B%2C5if4k1JPTX6J%2C5if45Cf-tHV8%2C5if4gjZ~drnn%2C5if4_CCB7Nlq%2C5if4i~PXaiWC%2C5if4Vqnr~lCr%2C5if4BGvrV9Fk%2C5if4kcP5iIFc&page=0_0&invitationId=inv_8e35afcb-c8af-4ef1-88a7-7987e9e5464a)
  > Include a **class diagram(s)** for your project and a **description** of the diagram(s). Your class diagram(s) should include all the main classes you plan for the project. This should be in sufficient detail that another group could pick up the project this point and successfully complete it. Use proper UML notation (as discussed in the course slides).
  
  > ## Phase III
