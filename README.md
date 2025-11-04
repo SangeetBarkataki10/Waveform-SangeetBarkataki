@@ -24,7 +24,7 @@
 
 ![Eigen](https://img.shields.io/badge/Eigen-C%2B%2B-navy?style=for-the-badge&logo=cplusplus&logoColor=white)
 
-![D3.js](https://img.shields.io/badge/D3.js-Data_Visualization-F9A03C?style=for-the-badge&logo=D3&logoColor=white)
+![D3.js](https://img.shields.io/badge/D3.js-Data_Visualization_|_7.9.0-F9A03C?style=for-the-badge&logo=D3&logoColor=white)
 ![WebAudio](https://img.shields.io/badge/WebAudio-MDN_Web_Docs-black?style=for-the-badge&logo=mdnwebdocs&logoColor=black)
 
 Authors: [Sangeet Barkataki](https://github.com/SangeetBarkataki10), [Lance Allen Paquia](https://github.com/lncpqia-gh), [Ray Gahler](https://github.com/RayGahler), [Nico Martinez Pont](https://github.com/sanchopancho011)
@@ -234,5 +234,26 @@ If the JSON data provided by the POST request is empty, it instead makes the 'Tr
  > Instructions on installing and running your application
  ## Testing
  > How was your project tested/validated? If you used CI, you should have a "build passing" badge in this README.
- 
+
+## References
+
+Giannakopoulos, Theodoros, and Aggelos Pikrakis. “Audio Features.” In Introduction to Audio Analysis, Academic Press, 2014.
+
+“Spectral flux.” Wikipedia. Wikimedia Foundation, 27 January 2022. https://en.wikipedia.org/wiki/Spectral_flux.
+
 ## Citations
+Bostock, Michael, Vadim Ogievetsky, and Jeffrey Heer. "D3: Data-Driven Documents." IEEE Transactions on Visualization and Computer Graphics (Proc. InfoVis), 2011.
+
+Guennebaud, Gaël, Benoît Jacob, and others. “Eigen v3.” 2010. http://eigen.tuxfamily.org.
+
+Harris, C.R., Millman, K.J., van der Walt, S.J. et al. Array programming with NumPy. Nature 585, 357–362 (2020)
+
+[![DOI](https://img.shields.io/badge/DOI-NumPy-blue?style=for-the-badge&logo=numpy)](https://www.nature.com/articles/s41586-020-2649-2)
+
+Jakob, Wenzel, Jason Rhinelander, and Dean Moldovan. “pybind11 — Seamless Operability between C++11 and Python.” 2016. [https://github.com/pybind/pybind11](https://github.com/pybind/pybind11).
+
+McFee, Brian, Colin Raffel, Dawen Liang, Daniel PW Ellis, Matt McVicar, Eric Battenberg, and Oriol Nieto. “librosa: Audio and music signal analysis in python.” In Proceedings of the 14th python in science conference, pp. 18-25. 2015.
+
+[![DOI](https://img.shields.io/badge/DOI-10.5281/zenodo.15006942-blue?style=for-the-badge&logo=zenodo)](https://zenodo.org/record/3767141)
+
+Ramírez, Sebastián. "FastAPI." FastAPI. Accessed [Date of Access]. [https://fastapi.tiangolo.com](https://fastapi.tiangolo.com).
