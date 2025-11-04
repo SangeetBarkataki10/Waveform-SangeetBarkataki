@@ -10,9 +10,9 @@ Waveform is a web app that visualizes music using Python and C++ to analyze audi
 
 We enjoy engaging visuals with our music, from YouTube visualizers to Spotify canvases, especially in party settings. On a more technical side though, integrating Python and C++ together piques our interest and is directly relevant to us, as it gives us insight into how several companies use C++ to help Python apps run faster in performance-dependent contexts while introducing languages very commonly used in big tech corporations like the MAANG+ companies. Similarly, an overwhelming majority of apps are deployed as websites, so developing a web app will give us industry-relevant experience.
 
-For this app, our backend will make strong use of Python and both already-available and custom-made C++ wrappers like librosa for the most complex audio analysis, libsndfile for low-level audio I/O analysis and pybind11 to help fully wrap the custom wrappers to integrate and interact with our Python. For the front end we'll be using TailwindCSS and React as the base of our UI and integrate D3.js and other relevant JavaScript libraries to render and display our audio visualizers. Essentially, this app will take audio files as input and output animations that visually represent key features of the audio (i.e. volume, spectral gain, EQ).
+For this app, our backend will make strong use of Python and both already-available and custom-made C++ wrappers like librosa for the most complex audio analysis, libsndfile for low-level audio I/O analysis and pybind11 to help fully wrap the custom wrappers to integrate and interact with our Python. For the front end we'll be using TailwindCSS and React as the base of our UI and integrate D3.js and other relevant JavaScript libraries to render and display our audio visualizers. Essentially, this app will take audio files as input and output animations that visually represent key features of the audio (i.e. spectral gain, EQ, etc.).
 
-To execute this, the app's features will be displayed on a deployed web app. The web app itself will consist of two pages, the upload page and the visualize page. On the upload page, there will be a brief description of what Waveform does along with an upload box where acceptable audio files can be uploaded through. From there, our backend will take in the audio file as its input and the Python and C++ wrappers will run basia analysis and spectral analysis on the given audio file, looking for metrics like LF volume and EQ, and will generate output files that D3.js can take in to render a live animated visualizer on the visualize page.
+To execute this, the app's features will be displayed on a deployed web app. The web app itself will consist of two pages, the upload page and the visualize page. On the upload page, there will be a brief description of what Waveform does along with an upload box where acceptable audio files can be uploaded through. From there, our backend will take in the audio file as its input and the Python and C++ wrappers will run basia analysis and spectral analysis on the given audio file, looking for metrics like LUFS (Loudness Units relative to Full Scale) and EQ (equalization), and will generate output files that D3.js can take in to render a live animated visualizer on the visualize page.
 
  > ## Phase II
  > In addition to completing the "User Interface Specification" and "Class Diagram" sections below, you will need to:
@@ -30,7 +30,7 @@ To execute this, the app's features will be displayed on a deployed web app. The
  > Include a navigation diagram for your screens and the layout of each of those screens as desribed below. For all the layouts/diagrams, you can use any tool such as PowerPoint or a drawing program. (Specification requirement is adapted from the User Interface Design Document Template of CMSC 345 at the University of Maryland Global Campus)
 
 ### Navigation Diagram
-[Waveform Nav Diagram (LucidChart)](https://lucid.app/lucidchart/a964d539-d76e-471f-b29e-9d097bf4b974/edit?invitationId=inv_1fb1f032-a300-4910-9054-4448158102b7&page=0_0#)
+[Waveform Nav Diagram (LucidChart)](https://lucid.app/lucidchart/a964d539-d76e-471f-b29e-9d097bf4b974/edit?viewport_loc=-171%2C-213%2C2139%2C1389%2C0_0&invitationId=inv_1fb1f032-a300-4910-9054-4448158102b7)
 
 ![Navigation Diagram](img/NavigationDiagram.png "Waveform Navigation Diagram")
 
@@ -39,8 +39,73 @@ To execute this, the app's features will be displayed on a deployed web app. The
 > Include the layout of each of your screens. The layout should describe the screen’s major components such as menus and prompts for user inputs and expected output, or any graphical user interface components if applicable (e.g. buttons, text boxes, etc). Explain what is on the layout, and the purpose of each menu item, button, etc. If many screens share the same layout, start by describing the general layout and then list the screens that will be using that layout and the differences between each of them.
 
 ## Class Diagram
-[Waveform UML (LucidChart)](https://lucid.app/lucidchart/ac018018-2964-4fc7-8294-9f719fe396bd/edit?view_items=5if4HCROuQ4q%2C5if4Dl9sKnQ9%2C5if4W~7.JVb8%2C5if4YGjlYFtW%2C5if4xlPuTF7T%2C5if4St38v7UW%2C5if4uJ2UMa~I%2C5if427BAXIo5%2C5if4iFVRtA2b%2C5if4R1wWoOmL%2C5if490tXIJhc%2C5if4Yj4uezT7%2C5if4qseplPJu%2C5if4QrxwGB9y%2C5if4WUlidc7B%2C5if4k1JPTX6J%2C5if45Cf-tHV8%2C5if4gjZ~drnn%2C5if4_CCB7Nlq%2C5if4i~PXaiWC%2C5if4Vqnr~lCr%2C5if4BGvrV9Fk%2C5if4kcP5iIFc&page=0_0&invitationId=inv_8e35afcb-c8af-4ef1-88a7-7987e9e5464a)
- > Include a **class diagram(s)** for your project and a **description** of the diagram(s). Your class diagram(s) should include all the main classes you plan for the project. This should be in sufficient detail that another group could pick up the project this point and successfully complete it. Use proper UML notation (as discussed in the course slides).
+[Waveform Class Diagram Link (LucidChart)](https://lucid.app/lucidchart/eee35a9d-af33-41da-9dfb-53646707910f/edit?viewport_loc=-1254%2C-259%2C2196%2C1426%2C0_0&invitationId=inv_1fe04a2d-3d53-4f67-853a-32e1c0168cc5)
+
+![Waveform Class Diagram](img/ClassDiagram.png "Waveform Navigation Diagram")
+
+### Uploader
+The Uploader class (first from left) acts as a true Javascript class and runs behind React components that are seen on the [UI](#screen-layouts) in the form of an upload box, typed form, and a CTA button. 
+
+Due to IP right laws, Waveform's Uploader does NOT download the updated file to a backend server, instead keeping a client-side variable that takes in the file's raw bytes. It also stores the specified slice length by reading from the form component and storing the contained integer. As a failsafe, if the form reads a value that can not be parsed into an integer, the page displays a warning 'Please enter an integer greater than zero'.
+
+When the CTA "Waveform it!" button is clicked, it triggers a FastAPI FETCH that sends the data towards the backend for processing and analysis before rendering.
+
+### Processor
+Processor is a Python class that receives information from the Uploader class via a FETCH from Uploader about the specified audio file and slice length. In addition, it instantiates a sample rate `int sr`, which is a crucial value to accurately convert a sample index `i` into seconds.
+
+It then uses Librosa, IO, and NumPy to process the audio file's raw bytes into a NumPy array so the song can be analyzed. To maintain readability and modularity of code, it also employs Dataclass to develop a helper class [WrangleResult](#wrangleresult), which `wrangle(blob_bytes)` returns.
+
+After wrangling the incoming data from Uploader, it then runs the analysis by making use of the imported [Analysis class](#analysis). Since the Analysis class is made in C++, Processor uses pybind11 interact with the C++ wrapper and receive the analysis' final output. If received, it then uses the JSON library for Python and asdicts from Dataclasses to redner the data into a JSON format that Visualizer can easily use.
+
+If at ANY point in processing or analysis an error occurs, the default JSON output is an empty string.
+
+#### WrangleResult
+WrangleResult is a helper Dataclass class for Processor which stores crucial information for analysis. Among the Processor's initial variables, it also computes two variables frame length `frame_len` and hop size `hop` that control the smoothness and time resolution of our data. These two variables are crucial to analysis, as they determine how accurately we can capture the LUFS and spectral density at one given moment.
+
+Frame length describes how many seconds one frame represents, and its value must be chosen and calculated carefully as it determines what amount of time any corresponding LUFS and EQ data we compute describes. Frame length is selected by use of the following formula for frame duration $s$ :
+
+$$\text{fl} = \text{sr} \cdot s$$
+
+Hop describes the distance in time between the two, or more directly, how much any two succeeding frames overlap with one another. This is a crucial value that determines the smoothness of the data, which is deeply relevant since music, and sound in general, is perceived as temporally smooth. This becomes especially important when we realize sound envelopes — which is broken in four parts: attack, decay, sustain, and release — are almost always non-uniform across different sound sources, and are exaggerated by effects like reverb and delay. Keeping this in mind, we calculate hop using the following formula, provided an overlap ratio $r$ :
+
+$$ \text{hop} = \text{fl} \cdot r$$
+
+Hop is restricted to being an integer though since we are working with discrete audio, so it's calculation is realized as
+
+```
+hop = int(frame_len * r)
+```
+
+### Analysis
+The Analysis class is at the heart of Waveform, and is implemented as a custom C++ wrapper to optimize runtime. Since it is written in C++ and interacts with the Python-written Processor, it makes use of pybind11 to effectively work with the aforementioned class.
+
+Using pybind11, Analysis takes in all the values that are passed in through Processor's `analyze_to_json(WrangleResult, slice_len)` function. Due to the audio being stored as a NumPy array in Python and NumPy's Python-exclusive accessibility, we declare the audio array as being of type `pybind11::array` within the .cpp file. 
+
+Analysis makes use of several computational functions to determine the song's highlight moment of the earlier-provided function, ranging from construction of an array of [frames](#frames) to computing LUFS and frame-to-frame spectral flux (how much the spectral gains change). Since certain computations may be matrix-heavy, we make use of the Eigen library to help us with such calculations.
+
+The most important function to Waveform's entirety lies in the `scoreSlice(i)`, which scores a slice $S$ that contains frames $f$ like so:
+
+$$S(i) = \frac{1}{|S|} \sum_{f \in S}{w_{L} \text{LUFS}_{f} + w_{\phi} E[\phi]}$$
+
+where $E[\phi]$ is the expectation of the spectral flux, which can be written out in full form as 
+
+$$E[\phi] = \frac{\phi_{I} + \phi_{O}}{2}$$
+
+given the provided incoming flux $\phi_{I}$ and outgoing flux $\phi_{O}$.
+
+Note the two weights on both LUFS and $E[\phi]$, $w_{L}$ and $w_{\phi}$ respectively which both can take on a range between 0 and 1. These are both tunable so we can change how important each value is in contributing to a slice's score. Since this project neither aims nor has the resources to truly determine the weights via linear regression, implemented weight values are at the discretion of the developers and may be arbitrary.
+
+It's based on this score we apply a max-finding algorithm on the entire array of frames with the `findBestSlice(array[frame])` function and output the start index, from which we can calculate the true start and end time of the slice.
+
+#### Frame
+Frames are derived units of data that succinctly describe an $fl$-sized collection of samples (recall `frame_len` from [Processor](#processor)) with three metrics — LUFS, incoming flux $\phi_{I}$/`flux_i`, and outgoing flux $\phi_{O}$/`flux_o`. Since frames describe many samples at once, we take the RMS of all sample values to describe the frame itself. Despite this, incoming and outgoing flux are undefined for the first and last frames respectively since they have no preceding or succeeding frames. To address this concern, the first and last frames' value of each respective variable is set to 0.
+
+It can be argued to operate on the samples directly instead of computing frames, but we encounter a problem when noting that such a temporal resolution is impractical when describing how humans hear music since our ears cannot perceive sound in such discrete manners. As a result, it is crucial to create frames; while they do lose clarity of data compared to raw samples, they also help us construct units of data time that are closer to our ear's time resolution. That said, there is still a concern of losing too much information from compressing too many samples together. To remediate the tension between information loss and having practical data, we select values describing data smoothness and resolution to properly construct frames and frame arrays [see more under WrangleResult](#wrangleresult).
+
+### Visualizer
+The Visualizer class (left-most) is a Javascript class and webpage component that displays an animation with the help of D3.js and enables playback using WebAudio API. Visualizer receives a POST from Processor with the JSON data that specifies the start and end time of the song's best part given the specified slice length from earlier with the Uploader. It then highlights the slice segment in the playback bar and animates a canvas element on the page using D3.
+
+If the JSON data provided by the POST request is empty, it instead makes the 'Try Again' page load.
  
  > ## Phase III
  > You will need to schedule a check-in for the second scrum meeting with the same reader you had your first scrum meeting with (using Calendly). Your entire team must be present. This meeting will occur on week 8 during lab time.
