@@ -10,6 +10,7 @@
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![JSON](https://img.shields.io/badge/JSON-Data_|_JSON-000?style=for-the-badge&logo=JSON&logoColor=white)
 
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
@@ -24,8 +25,7 @@
 ![Eigen](https://img.shields.io/badge/Eigen-C%2B%2B-navy?style=for-the-badge&logo=cplusplus&logoColor=white)
 
 ![D3.js](https://img.shields.io/badge/D3.js-Data_Visualization-F9A03C?style=for-the-badge&logo=D3&logoColor=white)
-
-![WebAudio](https://img.shields.io/badge/WebAudio-JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![WebAudio](https://img.shields.io/badge/WebAudio-MDN_Web_Docs-black?style=for-the-badge&logo=mdnwebdocs&logoColor=black)
 
 Authors: [Sangeet Barkataki](https://github.com/SangeetBarkataki10), [Lance Allen Paquia](https://github.com/lncpqia-gh), [Ray Gahler](https://github.com/RayGahler), [Nico Martinez Pont](https://github.com/sanchopancho011)
 
@@ -160,7 +160,7 @@ Analysis makes use of several computational functions to determine the song's hi
 
 The most important function to Waveform's entirety lies in the `scoreSlice(i)`, which scores a slice $S$ that contains frames $f$ like so:
 
-$$S(i) = \frac{1}{|S|} \sum_{f \in S}{w_{L} \text{LUFS}_{f} + w_{\phi} E[\phi]}$$
+$$S(i) = \frac{1}{|S|} \sum_{f \in S}{w_{L} \text{LUFS}_{f} + w_{\phi} E[\phi]^{\frac{1}{2}}}$$
 
 where $E[\phi]$ is the expectation of the spectral flux, which can be written out in full form as 
 
@@ -168,7 +168,23 @@ $$E[\phi] = \frac{\phi_{I} + \phi_{O}}{2}$$
 
 given the provided incoming flux $\phi_{I}$ and outgoing flux $\phi_{O}$.
 
-Note the two weights on both LUFS and $E[\phi]$, $w_{L}$ and $w_{\phi}$ respectively which both can take on a range between 0 and 1. These are both tunable so we can change how important each value is in contributing to a slice's score. Since this project neither aims nor has the resources to truly determine the weights via linear regression, implemented weight values are at the discretion of the developers and may be arbitrary.
+Notice that the second term is $E[\phi]^{\frac{1}{2}}$ and not simply $E[\phi]$. This is since LUFS is an RMS-based measure, so we apply RMS conversion to the expectation as well to be in RMS units with respect to its raw measure. There are much deeper reasons tied to acoustic physics that formalize this rational, but most are far too complex and beyond the scope of this project.
+
+A brief explanation of the rationale is that we perceive volume via pressure, but many SI units in acoustics are proportional to intensity. By manipulating the wave equation (which we will not get into here), we can observe such a relation between pressure $p$ and intensity $I$
+
+$$I \propto p^2$$
+
+and conversely 
+
+$$p \propto \sqrt{I}$$
+
+Spectral flux is commonly defined as, and is calculated in our program, like so for frequency bin $k$ and the $f$-th frame
+
+$$\sum_{k \in f} {(|X(k,f) - |X(k,f-1)|)^2}$$
+
+Because of this square property, spectral flux $\phi$ measures square units instead of linear units, and we linearize it by taking its square root.
+
+Further note the two weights on both LUFS and $E[\phi]$, $w_{L}$ and $w_{\phi}$ respectively which both can take on a range between 0 and 1. These are both tunable so we can change how important each value is in contributing to a slice's score. Since this project neither aims nor has the resources to truly determine the weights via linear regression, implemented weight values are at the discretion of the developers and may be arbitrary.
 
 It's based on this score we apply a max-finding algorithm on the entire array of frames with the `findBestSlice(array[frame])` function and output the start index, from which we can calculate the true start and end time of the slice.
 
@@ -219,3 +235,4 @@ If the JSON data provided by the POST request is empty, it instead makes the 'Tr
  ## Testing
  > How was your project tested/validated? If you used CI, you should have a "build passing" badge in this README.
  
+## Citations
