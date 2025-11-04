@@ -3,6 +3,30 @@
 
 # Waveform
 
+![Python](https://img.shields.io/badge/Python-3.8+-blue?style=for-the-badge&logo=python&logoColor=yellow) 
+![C++](https://img.shields.io/badge/C++-14+-navy?style=for-the-badge&logo=cplusplus&logoColor=navy) 
+![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+
+![librosa](https://img.shields.io/badge/librosa-Audio_Analysis_|_Python-blue?style=for-the-badge&logo=music&logoColor=white)
+![pybind11](https://img.shields.io/badge/pybind11-Python-blue?style=for-the-badge&logo=python&logoColor=white)
+![io](https://img.shields.io/badge/io-Python-blue?style=for-the-badge&logo=python&logoColor=white)
+![dataclass](https://img.shields.io/badge/dataclass-Python-blue?style=for-the-badge&logo=python&logoColor=white)
+![JSON](https://img.shields.io/badge/JSON-Python-blue?style=for-the-badge&logo=python&logoColor=white)
+![asdict](https://img.shields.io/badge/asdict-Python-blue?style=for-the-badge&logo=python&logoColor=white)
+
+![Eigen](https://img.shields.io/badge/Eigen-C%2B%2B-navy?style=for-the-badge&logo=cplusplus&logoColor=white)
+
+![D3.js](https://img.shields.io/badge/D3.js-Data_Visualization-F9A03C?style=for-the-badge&logo=D3&logoColor=white)
+
+![WebAudio](https://img.shields.io/badge/WebAudio-JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+
 Authors: [Sangeet Barkataki](https://github.com/SangeetBarkataki10), [Lance Allen Paquia](https://github.com/lncpqia-gh), [Ray Gahler](https://github.com/RayGahler), [Nico Martinez Pont](https://github.com/sanchopancho011)
 
 ## Project Description
@@ -27,9 +51,8 @@ To execute this, the app's features will be displayed on a deployed web app. The
  >   * The second check-in should be scheduled with a reader. During that meeting you will discuss:
  >     * The tasks you are planning for the first sprint
  >     * How work will be divided between the team members
-## User Interface Specification
- > Include a navigation diagram for your screens and the layout of each of those screens as desribed below. For all the layouts/diagrams, you can use any tool such as PowerPoint or a drawing program. (Specification requirement is adapted from the User Interface Design Document Template of CMSC 345 at the University of Maryland Global Campus)
 
+## User Interface Specification
 ### Navigation Diagram
 [Waveform Nav Diagram (LucidChart)](https://lucid.app/lucidchart/a964d539-d76e-471f-b29e-9d097bf4b974/edit?viewport_loc=-171%2C-213%2C2139%2C1389%2C0_0&invitationId=inv_1fb1f032-a300-4910-9054-4448158102b7)
 
