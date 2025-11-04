@@ -36,7 +36,56 @@ To execute this, the app's features will be displayed on a deployed web app. The
 
 ### Screen Layouts
 [Waveform Screen Layout (Figma)](https://www.figma.com/design/xnYYNS2fljc9DG2gnuztQB/Waveform-UI--CS100?t=xeIFNvRT6gUrFGpP-1)
-> Include the layout of each of your screens. The layout should describe the screen’s major components such as menus and prompts for user inputs and expected output, or any graphical user interface components if applicable (e.g. buttons, text boxes, etc). Explain what is on the layout, and the purpose of each menu item, button, etc. If many screens share the same layout, start by describing the general layout and then list the screens that will be using that layout and the differences between each of them.
+
+
+As our product is a web app, our site pages will follow a typical website layout template. It will contain a header, body, and footer. Due to the small site needs of the app, there will only be three pages as well:
+
+1. Home Page
+2. Error Page
+3. Visualizer Page
+
+Every page's header will be a black bar at the top with the app name Waveform centered on the page. If someone clicks on the Waveform header text, it will bring them back to the home page. A navigation bar will not be unnecessary since there are so few pages and especially because users should not be able to navigate to any other page except home. 
+
+All pages' bodies will feature the waveform logo at the top center.
+
+The footer for all pages will also be standardized across them and will have a very basic look. It will also be a simple black bar at the bottom with a centered copyright claim 'Waveform © Nov 2025 Sangeet Barkataki, Lance Allen Paquia, Ray Gahler, Nico Martinez Pont. All rights reserved.'
+
+**We are unsure of the class's IP rights concerning the project, and we would appreciate it if we could discuss such concerns with the correct representative who can give us accurate information.**
+
+#### Home & Error Page
+
+Both the home and error pages have very similar body structures. Both bodies will share a general structure of components as provided:
+
+* Waveform Logo
+* Display text
+* CTA (Call to Action) section
+ * Upload component
+ * Highlight Slice form
+ * "Waveform it" (render button)
+
+Within the upload component, any .mp3 or .wav files will be accepted. Upon proper upload, the file's name will appear in the bar along with an x on the far right to allow users to clear the component.
+
+The Highlight Slice form will ask users to input a desired time duration $x$ to find the best section of the song with the specified time. Upon live input, it will type-check and fail quick before attempting to render an animation, giving the user immediate feedback on the input's validity. More specifically, any invalid input will trigger a red text warning "Please enter an integer greater than 0".
+
+Upon clicking the render button, users will either be routed to the error page or the visualizer page where whichever page's contents get loaded depending on the backend analysis' success status. If the backend tasks succeed, the user will be directed to the visualizer page, otherwise they'll be taken to the error page from which they can retry to Waveform their song.
+
+The main difference between the home and error page are the texts they display. The home screen will show a brief description of the product for users to read, while the error page displays text informing the user something went wrong and prompting them to try again.
+
+#### Home Page
+
+![Home Page](img/HomePage.png)
+
+#### Error Page
+
+![Error Page](img/ErrorPage.png)
+
+#### Visualizer Page
+
+![Visualizer Page](img/VisualizerPage.png)
+
+The visualizer page's biggest unique points are its animated visualizer and playback feature. The animated visualizer will be rendered with the help of WebAudio along with D3.js for the fastest in-browser rendering possible. Similarly, a playback slider will be made with the help of WebAudio as well, allowing for features like play, pause, and even seek. The playback slider will also feature a highlighted section that is colored differently to indicate it marking the best $x$ seconds of the song as requested for earlier by the user.
+
+There will also be a CTA section on the page, but it is considerably smaller and only contains one component inviting the user to Waveform another song of theirs.
 
 ## Class Diagram
 [Waveform Class Diagram Link (LucidChart)](https://lucid.app/lucidchart/eee35a9d-af33-41da-9dfb-53646707910f/edit?viewport_loc=-1254%2C-259%2C2196%2C1426%2C0_0&invitationId=inv_1fe04a2d-3d53-4f67-853a-32e1c0168cc5)
