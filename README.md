@@ -1,7 +1,8 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/EvxoT0RF)
 [![Open in Codespaces](https://classroom.github.com/assets/launch-codespace-2972f46106e565e64193e422d61a12cf1da4916b45550586e14ef0a7c637dd04.svg)](https://classroom.github.com/open-in-codespaces?assignment_repo_id=21280645)
 
-# Waveform 
+# Waveform
+
 Authors: [Sangeet Barkataki](https://github.com/SangeetBarkataki10), [Lance Allen Paquia](https://github.com/lncpqia-gh), [Ray Gahler](https://github.com/RayGahler), [Nico Martinez Pont](https://github.com/sanchopancho011)
 
 ## Project Description
@@ -47,6 +48,8 @@ As our product is a web app, our site pages will follow a typical website layout
 Every page's header will be a black bar at the top with the app name Waveform centered on the page. If someone clicks on the Waveform header text, it will bring them back to the home page. A navigation bar will not be unnecessary since there are so few pages and especially because users should not be able to navigate to any other page except home. 
 
 All pages' bodies will feature the waveform logo at the top center.
+
+<img src="img/Logo.png" alt="Waveform Logo" width="150">
 
 The footer for all pages will also be standardized across them and will have a very basic look. It will also be a simple black bar at the bottom with a centered copyright claim 'Waveform © Nov 2025 Sangeet Barkataki, Lance Allen Paquia, Ray Gahler, Nico Martinez Pont. All rights reserved.'
 
