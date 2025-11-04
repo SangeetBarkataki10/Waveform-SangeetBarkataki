@@ -76,7 +76,7 @@ All pages' bodies will feature the waveform logo at the top center.
 
 The footer for all pages will also be standardized across them and will have a very basic look. It will also be a simple black bar at the bottom with a centered copyright claim 'Waveform © Nov 2025 Sangeet Barkataki, Lance Allen Paquia, Ray Gahler, Nico Martinez Pont. All rights reserved.'
 
-**We are unsure of the class's IP rights concerning the project, and we would appreciate it if we could discuss such concerns with the correct representative who can give us accurate information.**
+**Note: We are unsure of the class's IP rights concerning the project, and we would appreciate it if we could discuss such concerns with the correct representative who can give us accurate information.**
 
 #### Home & Error Page
 
