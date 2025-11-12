@@ -39,19 +39,6 @@ For this app, our backend will make strong use of Python and both already-availa
 
 To execute this, the app's features will be displayed on a deployed web app. The web app itself will consist of two pages, the upload page and the visualize page. On the upload page, there will be a brief description of what Waveform does along with an upload box where acceptable audio files can be uploaded through. From there, our backend will take in the audio file as its input and the Python and C++ wrappers will run basic analysis and spectral analysis on the given audio file, looking for metrics like LUFS (Loudness Units relative to Full Scale) and EQ (equalization), and will generate output files that D3.js can take in to render a live animated visualizer on the visualize page.
 
- > ## Phase II
- > In addition to completing the "User Interface Specification" and "Class Diagram" sections below, you will need to:
- > * Create an "Epic" (note) for each feature. Place these epics in the `Product Backlog` column
- > * Complete your first *sprint planning* meeting to plan out the next 7 days of work.``
- >   * Break down the "Epics" into smaller actionable user stories. Convert them into issues and assign them to team members. Place these in the `Sprint Backlog` column.
- >   * These cards should represent roughly 7 days worth of development time for your team. Then, once the sprint is over you should be repeating these steps to plan a new sprint, taking you until your second scrum meeting with the reader in phase III.
- > * Each team member needs to submit the Peer Evaluation Form on Canvas for this phase. In this form, you need to fill in the names of all team members, the percentage of work contributed by each member for phase  II, and a description of their contributions. Remember that each team member should submit the form individually.
- > * Schedule two check-ins using Calendly. Both time slots should be during your lab on week 6. Your entire team must be present for both check-ins.
- >   * The first check-in needs to be scheduled with your lab TA. During that meeting, you will discuss your project design/class diagram from phase II.
- >   * The second check-in should be scheduled with a reader. During that meeting you will discuss:
- >     * The tasks you are planning for the first sprint
- >     * How work will be divided between the team members
-
 ## User Interface Specification
 ### Navigation Diagram
 [Waveform Nav Diagram (LucidChart)](https://lucid.app/lucidchart/a964d539-d76e-471f-b29e-9d097bf4b974/edit?viewport_loc=-171%2C-213%2C2139%2C1389%2C0_0&invitationId=inv_1fb1f032-a300-4910-9054-4448158102b7)
