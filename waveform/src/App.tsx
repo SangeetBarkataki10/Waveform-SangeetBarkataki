@@ -1,4 +1,5 @@
 import Header from "./components/Header"
+import Footer from "./components/Footer"
 import "./App.css"
 
 function App() {
@@ -11,6 +12,7 @@ function App() {
         <h1>Content goes here</h1>
         <p>This area is for whoever builds the rest of the app.</p>
       </main>
+      <Footer />
     </div>
   )
 }
