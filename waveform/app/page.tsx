@@ -3,16 +3,17 @@ import Footer from "./components/Footer";
 import "./App.css";
 import "./globals.css";
 import Logo from "./components/Logo";
+import LogoImage from "../../img/Logo.png";
 
 function App() {
   return (
-    <div
-      style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}
-    >
+    <div className="flex min-h-screen flex-col">
       <Header />
 
-      <Logo />
-      
+      <main className="flex flex-1 items-center justify-center">
+        <Logo img={LogoImage} />
+      </main>
+
       <Footer />
     </div>
   );

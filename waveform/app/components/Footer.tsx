@@ -2,9 +2,9 @@
 
 function Footer() {
   return (
-   <footer className="w-full bg-black py-4 text-white text-center text-lg font-semibold">
-    <p>Waveform CS100 © All rights reserved.</p>
-  </footer>
+    <footer className="w-full bg-black py-4 text-center text-lg font-semibold text-white">
+      <p>Waveform CS100 © All rights reserved.</p>
+    </footer>
   );
 }
 
