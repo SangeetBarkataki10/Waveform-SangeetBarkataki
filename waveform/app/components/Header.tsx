@@ -1,27 +1,12 @@
 // src/components/Header.tsx
+import Link from "next/link";
 
 function Header() {
   return (
-    <header
-      style={{
-        width: "100%",
-        backgroundColor: "#000",
-        padding: "16px 0",
-        color: "#fff",
-        textAlign: "center",
-        fontSize: "20px",
-        fontWeight: 600,
-      }}
-    >
-      <a
-        href="/"
-        style={{
-          color: "#fff",
-          textDecoration: "none",
-        }}
-      >
+    <header className="w-full bg-black py-4 text-white text-center text-lg font-semibold">
+      <Link href="/" className="text-white no-underline">
         Waveform
-      </a>
+      </Link>
     </header>
   );
 }

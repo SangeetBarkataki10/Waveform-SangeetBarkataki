@@ -2,27 +2,9 @@
 
 function Footer() {
   return (
-    <footer
-      style={{
-        width: "100%",
-        backgroundColor: "#000",
-        padding: "16px 0",
-        color: "#fff",
-        textAlign: "center",
-        fontSize: "20px",
-        fontWeight: 600,
-      }}
-    >
-      <a
-        href="/"
-        style={{
-          color: "#fff",
-          textDecoration: "none",
-        }}
-      >
-        Waveform CS100 ©
-      </a>
-    </footer>
+   <footer className="w-full bg-black py-4 text-white text-center text-lg font-semibold">
+    <p>Waveform CS100 © All rights reserved.</p>
+  </footer>
   );
 }
 
