@@ -1,7 +1,7 @@
 // src/components/Footer.tsx
 
-function Footer() { 
- return (
+function Footer() {
+  return (
     <footer
       style={{
         width: "100%",
@@ -23,7 +23,7 @@ function Footer() {
         Waveform CS100 ©
       </a>
     </footer>
-  )
+  );
 }
 
-export default Footer
+export default Footer;

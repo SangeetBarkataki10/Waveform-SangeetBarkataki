@@ -1,10 +1,12 @@
-import Header from "./components/Header"
-import Footer from "./components/Footer"
-import "./App.css"
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import "./App.css";
 
 function App() {
- return (
-    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+  return (
+    <div
+      style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}
+    >
       <Header />
 
       <main style={{ flex: 1, padding: "2rem" }}>
@@ -13,7 +15,7 @@ function App() {
       </main>
       <Footer />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
