@@ -46,6 +46,10 @@ To execute this, the app's features will be displayed on a deployed web app. The
 
 ![Navigation Diagram](img/NavigationDiagram.png "Waveform Navigation Diagram")
 
+Due to feedback received pertaining to concerns about full transparency and clarity of product on the true navigation diagram, an extended one is provided below.
+
+![Extended Navigation Diagram](img/ExtendedNavDiagram.png "Waveform Extended Navigation Diagram")
+
 ### Screen Layouts
 [Waveform Screen Layout (Figma)](https://www.figma.com/design/xnYYNS2fljc9DG2gnuztQB/Waveform-UI--CS100?t=xeIFNvRT6gUrFGpP-1)
 
