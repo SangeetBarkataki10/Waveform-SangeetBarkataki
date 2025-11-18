@@ -7,6 +7,7 @@
 ![C++](https://img.shields.io/badge/C++-14+-navy?style=for-the-badge&logo=cplusplus&logoColor=navy) 
 ![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-13%2B-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
@@ -121,6 +122,8 @@ After wrangling the incoming data from Uploader, it then runs the analysis by ma
 
 If at ANY point in processing or analysis an error occurs, the default JSON output is an empty string.
 
+There may be concerns this violates SRP, but it doesn't since the sole purpose of the processor class is to merely prepare raw data into formats compatible for each part of the pipeline. So while it can be argued this class does multiple data conversions, the data conversions serve the sole purpose and responsibility of compatibility — succinctly put, the sole purpose of processor is data processing/conversion.
+
 #### WrangleResult
 WrangleResult is a helper Dataclass class for Processor which stores crucial information for analysis. Among the Processor's initial variables, it also computes two variables frame length `frame_len` and hop size `hop` that control the smoothness and time resolution of our data. These two variables are crucial to analysis, as they determine how accurately we can capture the LUFS and spectral density at one given moment.
 
@@ -141,7 +144,7 @@ hop = int(frame_len * r)
 ### Analysis
 The Analysis class is at the heart of Waveform, and is implemented as a custom C++ wrapper to optimize runtime. Since it is written in C++ and interacts with the Python-written Processor, it makes use of pybind11 to effectively work with the aforementioned class.
 
-Using pybind11, Analysis takes in all the values that are passed in through Processor's `analyze_to_json(WrangleResult, slice_len)` function. Due to the audio being stored as a NumPy array in Python and NumPy's Python-exclusive accessibility, we declare the audio array as being of type `pybind11::array` within the .cpp file. 
+Using pybind11, Analysis takes in all the values that are passed in through Processor's `analyze_to_json(WrangleResult, slice_len)` function. Due to the audio being stored as a NumPy array in Python and NumPy's Python-exclusive accessibility, we declare the audio array as being of type `pybind11::array` within the .cpp file. By keeping Analysis fully separate from the Processor class and merely interacting with them, DIP is maintained between the classes as low-level, raw calculations and logic are kept in here and high abstract logic is tucked away in Processor.
 
 Analysis makes use of several computational functions to determine the song's highlight moment of the earlier-provided function, ranging from construction of an array of [frames](#frame) to computing LUFS and frame-to-frame spectral flux (how much the spectral gains change). Since certain computations may be matrix-heavy, we make use of the Eigen library to help us with such calculations.
 
