@@ -11,8 +11,9 @@ function App() {
     <div className="flex flex-col min-h-screen">
       <Header />
 
-      <main className="flex flex-col flex-1 items-center justify-start">
+      <main className="flex flex-1 flex-col items-center pt-20">
         <Logo img={LogoImage} />
+
         <CTA />
       </main>
 
