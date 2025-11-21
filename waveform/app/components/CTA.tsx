@@ -6,7 +6,7 @@ function CTA() {
     return (
         <div>
             <Uploader />
-            <SpliceForm />
+            {/* <SpliceForm /> */}
         </div>
     );
 }

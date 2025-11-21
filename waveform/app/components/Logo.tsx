@@ -5,7 +5,7 @@ interface LogoProps {
 }
 const Logo = ({ img }: LogoProps) => {
   return (
-    <div>
+    <div className="my-8">
       <Image src={img} alt="Logo" width={150} height={50} loading="lazy" />
     </div>
   );
