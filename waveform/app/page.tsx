@@ -22,12 +22,12 @@ function App() {
           your songs. We offer stunning playback<br />
           visuals free of cost. Try it now for free!
           </p>
-          
-          <Button onClick={() => alert("Upload song button clicked")} title="Upload your song" 
+          {/* Buttons are currently placeholders right now */}
+          <Button onClick={() => alert("Upload song button clicked, placeholder")} title="Upload your song" 
           /> <br />
-          <Button onClick={() => alert("Type highlight reel length clicked")} title = "Type highlight reel length"
+          <Button onClick={() => alert("Type highlight reel length clicked, placeholder")} title = "Type highlight reel length"
           /> <br />
-          <Button onClick={() => alert("Waveform it! clicked")} title = "Waveform it!"
+          <Button onClick={() => alert("Waveform it! clicked, placeholder")} title = "Waveform it!"
           />
         </div>
       </main>
