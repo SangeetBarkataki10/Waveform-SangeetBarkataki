@@ -1,5 +1,8 @@
+"use client";
+
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import Button from "./components/Button";
 import "./App.css";
 import "./globals.css";
 import Logo from "./components/Logo";
@@ -10,10 +13,24 @@ function App() {
     <div className="flex min-h-screen flex-col">
       <Header />
 
-      <main className="flex flex-1 items-center justify-center">
+      <main className="flex flex-1 flex-col items-center justify-center gap-10">
         <Logo img={LogoImage} />
+        <div className="flex flex-col items-center gap-2 text-black font-semibold">
+          <p className="text-center">Waveform is a web app that allows you to<br />
+          bring your songs to life with the power of<br />
+          visualizers and find the best snippet of<br />
+          your songs. We offer stunning playback<br />
+          visuals free of cost. Try it now for free!
+          </p>
+          
+          <Button onClick={() => alert("Upload song button clicked")} title="Upload your song" 
+          /> <br />
+          <Button onClick={() => alert("Type highlight reel length clicked")} title = "Type highlight reel length"
+          /> <br />
+          <Button onClick={() => alert("Waveform it! clicked")} title = "Waveform it!"
+          />
+        </div>
       </main>
-
       <Footer />
     </div>
   );
