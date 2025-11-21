@@ -3,12 +3,12 @@ import Uploader from "./Uploader";
 import SpliceForm from "./SpliceForm";
 
 function CTA() {
-    return (
-        <div>
-            <Uploader />
-            <SpliceForm />
-        </div>
-    );
+  return (
+    <div>
+      <Uploader />
+      {/* <SpliceForm /> */}
+    </div>
+  );
 }
 
 export default CTA;
