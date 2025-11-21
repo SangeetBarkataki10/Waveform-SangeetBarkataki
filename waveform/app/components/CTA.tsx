@@ -4,7 +4,7 @@ import SpliceForm from "./SpliceForm";
 
 function CTA() {
   return (
-    <div>
+    <div className="w-78">
       <Uploader />
       {/* <SpliceForm /> */}
     </div>
