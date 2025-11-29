@@ -20,8 +20,9 @@ function App() {
           bring your songs to life with the power of<br />
           visualizers and find the best snippet of<br />
           your songs. We offer stunning playback<br />
-          visuals free of cost. Try it now for free!
+          visuals free of cost. Try it now for free!          
           </p>
+          <br />
           {/* Buttons are currently placeholders right now */}
           <Button onClick={() => alert("Upload song button clicked, placeholder")} title="Upload your song" 
           /> <br />
