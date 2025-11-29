@@ -13,9 +13,10 @@ function App() {
     <div className="flex min-h-screen flex-col">
       <Header />
 
-      <main className="flex flex-1 flex-col items-center justify-center gap-10">
+      <main className="flex flex-1 flex-col items-center justify-center gap-2">
         <Logo img={LogoImage} />
         <div className="flex flex-col items-center gap-2 text-black font-semibold">
+          <br />
           <p className="text-center">Waveform is a web app that allows you to<br />
           bring your songs to life with the power of<br />
           visualizers and find the best snippet of<br />
