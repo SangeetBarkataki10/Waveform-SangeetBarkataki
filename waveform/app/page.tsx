@@ -7,10 +7,11 @@ import "./App.css";
 import "./globals.css";
 import Logo from "./components/Logo";
 import LogoImage from "../../img/Logo.png";
+import CTA from "./components/CTA";
 
 function App() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col items-center">
       <Header />
 
       <main className="flex flex-1 flex-col items-center justify-center gap-2">
