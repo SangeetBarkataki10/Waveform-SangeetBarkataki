@@ -17,7 +17,7 @@ class Processor:
         frame_seconds: float = 0.05, # seconds in the design doc
         overlap_ratio: float = 0.5, # overlap ratio in the design doc
     ) -> None:
-        self.target_sr = target_sr
+        self.sr = target_sr
         self.frame_seconds = frame_seconds
         self.overlap_ratio = overlap_ratio
         
@@ -34,7 +34,7 @@ class Processor:
         byte_stream = io.BytesIO(blob_bytes)
         
         # Librosa loads
-        audio, sr = librosa.load(byte_stream, sr=self.target_sr, mono=True)
+        audio, sr = librosa.load(byte_stream, sr=self.sr, mono=True)
         
         # Contiguous float32 NumPy array
         audio = np.asarray(audio, dtype=np.float32)
