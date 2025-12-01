@@ -8,6 +8,8 @@ import "./globals.css";
 import Logo from "./components/Logo";
 import LogoImage from "../../img/Logo.png";
 import CTA from "./components/CTA";
+import MasterButton from "./components/MasterButton";
+import Uploader from "./components/Uploader";
 
 function App() {
   return (
@@ -30,7 +32,9 @@ function App() {
           /> <br />
           <Button onClick={() => alert("Type highlight reel length clicked, placeholder")} title = "Type highlight reel length"
           /> <br />
-          <Button onClick={() => alert("Waveform it! clicked, placeholder")} title = "Waveform it!"
+          <MasterButton 
+            file={null}  // TODO: replace with real uploaded file
+            sliceLength={5}  // TODO: replace with real highlight length
           />
         </div>
       </main>
