@@ -55,10 +55,10 @@ function MasterButton({ file, sliceLength } : MasterButtonProps) {
 
     return (
         <div className="flex flex-col items-center w-full">
-            {error && (
-                <p className="text-red-600 font-semibold text-sm mb-1">{error}</p>
-            )}
             <Button title="Waveform it!" onClick={handleWaveformClick} />
+            {error && (
+                <p className="text-red-600 font-semibold text-sm mt-1">{error}</p>
+            )}
         </div>
     );
 }
