@@ -192,6 +192,46 @@ The Visualizer class (left-most) is a Javascript class and webpage component tha
 
 If the JSON data provided by the POST request is empty, it instead makes the 'Try Again' page load.
 
+### Unit Tests
+
+The unit test for Wrangle are designed to verify the full behaviorof the audo-processing pipeline without relying on real audio files or the actual librosa library. Each test replaces librosa.load with a controlled mock so the function can be evaluated deterministically.
+
+Key behaviors validated by the tests
+
+ 1. Correct handling of raw byte input
+    The tests verify that wrangle correclty interprets incoming bytes by wrapping them in a BytesIO object and passing that object to librosa.load. This confirms that the function can accept uploaded file data or in-memory audio content
+ 2. Audio normalization into a consistent NumPy format
+    librosa.load is mocked to return different kinds of audio data, including plain Python list.
+    The test confirm that wrangle always converts this input into
+     - A 1 dimensional array (mono)
+     - A NumPy array
+     - dtype = float32
+    This ensures that downstream analysis code recieves audio in a predictable and compatible format.
+ 3. Correct calculation of framing parameters
+   The tests explicitly verify the math behind:
+    frame_len = int(sr * frame_seconds)
+    hop = int(frame_len * overlap_ratio)
+
+   For each case, the expected values are computed independently and compared to what the function returns. This confirms that the method follows the specifications defined in the design.
+ 4. Proper error handling for invalid inputs
+    Two tests ensure that the function raises appropiate ValueErrors when framing cannot be computed correctly:
+     -If the sample rate is zero (or extremely small), frame_len becomes 0.
+     -If overlap_ratio is zero, then hop becomes zero.
+    The tests confirm both errors are raised and contain the correct diagnostic message. This makes failure modes clear and predictable.
+ 5. Behavior under edge-case parameter settings
+    The suite includes scenarios with:
+     -Extremely small frame_seconds values
+     -Very high overlap_ratio values
+    These tests ensure the function still produces valid, positive frame and hop sizes under non-standard but valid configurations.
+ 
+ 6. Handling realistic, larger audio signals
+    A mock returns a one-second audio singal (44,100 samples)
+    The test verifies that:
+     -The full array is preserved
+     -The dtype and shape remain consistent
+     -Frame and hop calculations still match the expected formulas
+    This demonstrates that the function works on real-world input sizes and is not limited to small test samples.
+
  > ## Phase III
  > You will need to schedule a check-in for the second scrum meeting with the same reader you had your first scrum meeting with (using Calendly). Your entire team must be present. This meeting will occur on week 8 during lab time.
  
