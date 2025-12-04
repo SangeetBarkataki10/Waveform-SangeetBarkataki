@@ -122,7 +122,7 @@ Processor is a Python class that receives information from the Uploader class vi
 
 It then uses Librosa, IO, and NumPy to process the audio file's raw bytes into a NumPy array so the song can be analyzed. To maintain readability and modularity of code, it also employs Dataclass to develop a helper class [WrangleResult](#wrangleresult), which `wrangle(blob_bytes)` returns.
 
-After wrangling the incoming data from Uploader, it then runs the analysis by making use of the imported [Analysis class](#analysis). Since the Analysis class is made in C++, Processor uses pybind11 interact with the C++ wrapper and receive the analysis' final output. If received, it then uses the JSON library for Python and asdicts from Dataclasses to redner the data into a JSON format that Visualizer can easily use.
+After wrangling the incoming data from Uploader, it then runs the analysis by making use of the imported [Analysis class](#analysis). Since the Analysis class is made in C++, Processor uses pybind11 interact with the C++ wrapper and receive the analysis' final output. If received, it then uses the JSON library for Python and asdicts from Dataclasses to render the data into a JSON format that Visualizer can easily use.
 
 If at ANY point in processing or analysis an error occurs, the default JSON output is an empty string.
 
