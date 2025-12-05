@@ -223,7 +223,7 @@ Key behaviors validated by the tests
      -Extremely small frame_seconds values
      -Very high overlap_ratio values
     These tests ensure the function still produces valid, positive frame and hop sizes under non-standard but valid configurations.
- 
+   
  6. Handling realistic, larger audio signals
     A mock returns a one-second audio singal (44,100 samples)
     The test verifies that:
@@ -231,6 +231,81 @@ Key behaviors validated by the tests
      -The dtype and shape remain consistent
      -Frame and hop calculations still match the expected formulas
     This demonstrates that the function works on real-world input sizes and is not limited to small test samples.
+
+### Installation / Usage
+ 1. Prerequisites
+  -Node.js (v18+ recommended)
+  -npm (comes with Node)
+  -Python 3.8+
+  -(Recommended) venv for Python virtual environments
+  -Clone repo and open it in your IDE of preference.
+
+3. Frontend (Waveform UI)
+ The main web app lives in the waveform/ directory and is built with Next.js and React.
+
+ -Install frontend dependencies
+ 
+ From the project root:
+ $ cd waveform
+ $ npm install
+
+3.Run the development server
+$ npm run dev
+
+By default, the app will be available at:
+
+http://localhost:3000
+
+3. Backend (Python Processor module)
+
+ The backend logic is currently a Python module in:
+ backend/processor.py
+ It defines:
+ -WrangleResult dataclass
+ -Processor class, intended to:
+ -Load an audio blob from bytes
+ -Resample / convert to mono using librosa
+ -Compute frame length and hop size for downstream analysis
+
+ Create and activate a virtual environment
+
+From the project root:
+
+python -m venv .venv
+Windows PowerShell
+.venv\Scripts\Activate.ps1
+
+macOS / Linux
+source .venv/bin/activate
+
+Install backend dependencies
+Inside the virtual environment:
+
+$ pip install numpy librosa
+
+If you are doing memory profiling or debugging, you may also install:
+
+pip install memory_profiler
+
+Using the Processor in Python
+You can import and use the Processor directly in your own script or a REPL:
+
+from backend.processor import Processor
+
+processor = Processor(
+    use defaults or your preferred parameters
+    e.g. target_sr=44100, frame_seconds=1.0, overlap_ratio=0.5
+)
+
+with open("path/to/audio.wav", "rb") as f:
+    blob = f.read()
+
+Once Processor is fully implemented, you would typically:
+result = processor.wrangle(blob)
+ ... further analysis here ...
+
+At this stage, the backend is a work in progress: it is not exposed via an HTTP API (FastAPI) and is not wired to the Next.js frontend.
+Note: In the current state of the repository, Processor is a library module, not a full FastAPI service, and it is not yet invoked by the frontend.
 
  > ## Phase III
  > You will need to schedule a check-in for the second scrum meeting with the same reader you had your first scrum meeting with (using Calendly). Your entire team must be present. This meeting will occur on week 8 during lab time.
