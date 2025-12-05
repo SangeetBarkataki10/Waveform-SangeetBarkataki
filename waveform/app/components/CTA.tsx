@@ -8,7 +8,7 @@ function CTA() {
     <div className="flex w-full flex-col items-center gap-5">
       <Uploader />
       <SpliceForm />
-      <MasterButton file={null} sliceLength={5} />  // Placeholder
+      <MasterButton file={null} sliceLength={5} />
     </div>
   );
 }
