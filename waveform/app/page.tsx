@@ -8,6 +8,8 @@ import "./globals.css";
 import Logo from "./components/Logo";
 import LogoImage from "../../img/Logo.png";
 import CTA from "./components/CTA";
+import MasterButton from "./components/MasterButton";
+import Uploader from "./components/Uploader";
 import About from "./components/About";
 
 function App() {
