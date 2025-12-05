@@ -232,11 +232,11 @@ http://localhost:3000
 From the project root:
 
 python -m venv .venv
-# Windows PowerShell
+Windows PowerShell
 .venv\Scripts\Activate.ps1
 
-# macOS / Linux
-# source .venv/bin/activate
+macOS / Linux
+source .venv/bin/activate
 
 Install backend dependencies
 Inside the virtual environment:
@@ -253,16 +253,16 @@ You can import and use the Processor directly in your own script or a REPL:
 from backend.processor import Processor
 
 processor = Processor(
-    # use defaults or your preferred parameters
-    # e.g. target_sr=44100, frame_seconds=1.0, overlap_ratio=0.5
+    use defaults or your preferred parameters
+    e.g. target_sr=44100, frame_seconds=1.0, overlap_ratio=0.5
 )
 
 with open("path/to/audio.wav", "rb") as f:
     blob = f.read()
 
-# Once Processor is fully implemented, you would typically:
-# result = processor.wrangle(blob)
-# ... further analysis here ...
+Once Processor is fully implemented, you would typically:
+result = processor.wrangle(blob)
+ ... further analysis here ...
 
 At this stage, the backend is a work in progress: it is not exposed via an HTTP API (FastAPI) and is not wired to the Next.js frontend.
 Note: In the current state of the repository, Processor is a library module, not a full FastAPI service, and it is not yet invoked by the frontend.
