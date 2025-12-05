@@ -4,9 +4,9 @@ import SpliceForm from "./SpliceForm";
 
 function CTA() {
   return (
-    <div className="w-78">
+    <div className="flex w-full flex-col items-center gap-5">
       <Uploader />
-      {/* <SpliceForm /> */}
+      <SpliceForm />
     </div>
   );
 }
