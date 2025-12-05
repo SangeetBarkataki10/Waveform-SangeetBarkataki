@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Button from "./Button";
 
 interface MasterButtonProps {
     file : File | null;
@@ -54,10 +53,17 @@ function MasterButton({ file, sliceLength } : MasterButtonProps) {
     }
 
     return (
-        <div className="flex flex-col items-center w-full">
-            <Button title="Waveform it!" onClick={handleWaveformClick} />
+        <div className="flex w-full flex-col items-center">
+                <button
+                    onClick={handleWaveformClick}
+                    className="w-full cursor-pointer bg-[#99C8D5] px-4 py-2 text-center text-[18px] text-black shadow hover:bg-[#76abba]"
+                >
+                    Waveform it!
+                </button>
             {error && (
-                <p className="text-red-600 font-semibold text-sm mt-1">{error}</p>
+                <p className="text-red-600 font-semibold text-sm mt-1">
+                    {error}
+                </p>
             )}
         </div>
     );
