@@ -2,6 +2,44 @@ from dataclasses import dataclass
 import numpy as np
 import io
 import librosa
+import json
+
+# below are Analysis mocks, delete and replace with actual c++ syntax
+# MOCK Frame from Analysis.hpp
+class Frame:
+    def __init__(self, lufs, fluxL, fluxR):
+        self.lufs = lufs
+        self.fluxL = fluxL
+        self.fluxR = fluxR
+    lufs: float
+    fluxL: float
+    fluxR: float
+# MOCK Analysis from Analysis.hpp
+class Analysis:
+    # fbc is set at 1024 for mock
+    frequencyBinCount = 1024
+    def toFrames():
+        # simulated 200 frames
+        frames = []
+        for i in range(200):
+            frames.append(Frame(
+                lufs = -20 + i*0.1,
+                fluxL = 0.1 + i*(0.02),
+                fluxR = 0.12 + i*(0.02)
+            ))
+        return frames
+    def findFB(self):
+        import math
+        import random
+        bins = []
+        for i in range(self.frequencyBinCount):
+            # Make lower frequencies (bass) generally stronger
+            decay = math.exp(-i / 50)  # Exponential decay
+            noise = random.uniform(0, 0.2)
+            value = decay + noise
+            bins.append(value)
+        return bins
+
 
 @dataclass
 class WrangleResult:
@@ -53,3 +91,64 @@ class Processor:
             frame_len=frame_len,
             hop=hop,
         )
+    
+    def analyze_to_json(self, result : WrangleResult, slice_len) -> str:
+        try:
+            # FIXME: c++ call here
+            # below are example/mock values
+            # toFrames, arbitrarily set, 200 frames
+            frames = Analysis.toFrames()
+            # frequency bin array
+            fbArray = Analysis.findFB();
+            # findBestSlice, set at frame index 100
+            bestSliceFrame = 100
+            # scoreSlice(100) set to .958
+            bestSliceScore = .958
+
+            # create lists to store data for each frame
+            lufs_list = []
+            fluxL_list = []
+            fluxR_list = []
+            times_list = []
+            for f in frames:
+                lufs_list.append(frames[f].lufs)
+                fluxL_list.append(frames[f].fluxL)
+                fluxR_list.append(frames[f].fluxR)
+                time_seconds = f * (result.hop / result.sr)
+                times_list.append(time_seconds)
+            # convert frames to seconds
+            start_time = bestSliceFrame * (result.hop / result.sr)
+            end_time = start_time + slice_len
+            slice_time = end_time - start_time
+
+            # build JSON data
+            json_data = {
+                "best_slice" : {
+                    "start_frame" : int(bestSliceFrame),
+                    "start_time" : float(start_time),
+                    "end_time" : float(end_time),
+                    "slice_time" : float(slice_time),
+                    "score" : float(bestSliceScore)
+                },
+                "frame_data" : {
+                    "fluxL_list" : fluxL_list,
+                    "fluxR_list" : fluxR_list,
+                    "lufs_list" : lufs_list,
+                    "times_list" : times_list
+                },
+                "frequency_bin" : {
+                    "bins" : fbArray 
+                },
+                "metadata" : {
+                    "sample_rate" : result.sr,
+                    "frame_length" : result.frame_len,
+                    "hop_size" : result.hop,
+                    "total_frames" : len(frames),
+                    "frequency_bin_count" : Analysis.frequencyBinCount
+                }
+            }
+            return json.dumps(json_data)        
+            
+        except Exception as e:
+            print("Error in analyze_to_json {e}")
+            return ""
