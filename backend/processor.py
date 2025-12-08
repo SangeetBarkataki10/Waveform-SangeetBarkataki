@@ -18,7 +18,7 @@ class Frame:
 class Analysis:
     # fbc is set at 1024 for mock
     frequencyBinCount = 1024
-    def toFrames():
+    def toFrames(self):
         # simulated 200 frames
         frames = []
         for i in range(200):
@@ -95,33 +95,36 @@ class Processor:
     def analyze_to_json(self, result : WrangleResult, slice_len : float) -> str:
         try:
             # FIXME: input validation
-
+            analysis = Analysis()
             # FIXME: c++ call here
             # below are example/mock values
             # toFrames, arbitrarily set, 200 frames
-            frames = Analysis.toFrames()
+            frames = analysis.toFrames()
             # frequency bin array
-            fbArray = Analysis.findFB();
-            # findBestSlice, set at frame index 100
+            fbArray = analysis.findFB()
+            # findBestSlice, set at frame index 100 (should i input validate?)
             bestSliceFrame = 100
             # scoreSlice(100) set to .958
             bestSliceScore = .958
+            
 
             # create lists to store data for each frame
             lufs_list = []
             flux_i_list = []
             flux_o_list = []
             times_list = []
-            for frame in frames:
+            for frame_index, frame in enumerate(frames):
                 lufs_list.append(frame.lufs)
                 flux_i_list.append(frame.flux_i)
                 flux_o_list.append(frame.flux_o)
-                time_seconds = frame * (result.hop / result.sr)
+                time_seconds = frame_index * (result.hop / result.sr)
                 times_list.append(time_seconds)
+
             # convert frames to seconds
             start_time = bestSliceFrame * (result.hop / result.sr)
             end_time = start_time + slice_len
             slice_time = end_time - start_time
+            # should i validate hop and sr?
 
             # build JSON data
             json_data = {
@@ -133,8 +136,8 @@ class Processor:
                     "score" : float(bestSliceScore)
                 },
                 "frame_data" : {
-                    "fluxL_list" : flux_i_list,
-                    "fluxR_list" : flux_o_list,
+                    "flux_i_list" : flux_i_list,
+                    "flux_o_list" : flux_o_list,
                     "lufs_list" : lufs_list,
                     "times_list" : times_list
                 },
@@ -146,11 +149,12 @@ class Processor:
                     "frame_length" : result.frame_len,
                     "hop_size" : result.hop,
                     "total_frames" : len(frames),
-                    "frequency_bin_count" : Analysis.frequencyBinCount
+                    "frequency_bin_count" : Analysis.frequencyBinCount 
                 }
             }
             return json.dumps(json_data)        
             
         except Exception as e:
-            print(f"Error in analyze_to_json {e}")
+            print(f"Error in analyze_to_json: {e}")
             return ""
+        
