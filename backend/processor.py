@@ -7,13 +7,13 @@ import json
 # below are Analysis mocks, delete and replace with actual c++ syntax
 # MOCK Frame from Analysis.hpp
 class Frame:
-    def __init__(self, lufs, fluxL, fluxR):
+    def __init__(self, lufs, flux_i, flux_o):
         self.lufs = lufs
-        self.fluxL = fluxL
-        self.fluxR = fluxR
+        self.flux_i = flux_i
+        self.flux_o = flux_o
     lufs: float
-    fluxL: float
-    fluxR: float
+    flux_i: float
+    flux_o: float
 # MOCK Analysis from Analysis.hpp
 class Analysis:
     # fbc is set at 1024 for mock
@@ -24,8 +24,8 @@ class Analysis:
         for i in range(200):
             frames.append(Frame(
                 lufs = -20 + i*0.1,
-                fluxL = 0.1 + i*(0.02),
-                fluxR = 0.12 + i*(0.02)
+                flux_i = 0.1 + i*(0.02),
+                flux_o = 0.12 + i*(0.02)
             ))
         return frames
     def findFB(self):
@@ -92,8 +92,10 @@ class Processor:
             hop=hop,
         )
     
-    def analyze_to_json(self, result : WrangleResult, slice_len) -> str:
+    def analyze_to_json(self, result : WrangleResult, slice_len : float) -> str:
         try:
+            # FIXME: input validation
+
             # FIXME: c++ call here
             # below are example/mock values
             # toFrames, arbitrarily set, 200 frames
@@ -107,14 +109,14 @@ class Processor:
 
             # create lists to store data for each frame
             lufs_list = []
-            fluxL_list = []
-            fluxR_list = []
+            flux_i_list = []
+            flux_o_list = []
             times_list = []
-            for f in frames:
-                lufs_list.append(frames[f].lufs)
-                fluxL_list.append(frames[f].fluxL)
-                fluxR_list.append(frames[f].fluxR)
-                time_seconds = f * (result.hop / result.sr)
+            for frame in frames:
+                lufs_list.append(frame.lufs)
+                flux_i_list.append(frame.flux_i)
+                flux_o_list.append(frame.flux_o)
+                time_seconds = frame * (result.hop / result.sr)
                 times_list.append(time_seconds)
             # convert frames to seconds
             start_time = bestSliceFrame * (result.hop / result.sr)
@@ -131,8 +133,8 @@ class Processor:
                     "score" : float(bestSliceScore)
                 },
                 "frame_data" : {
-                    "fluxL_list" : fluxL_list,
-                    "fluxR_list" : fluxR_list,
+                    "fluxL_list" : flux_i_list,
+                    "fluxR_list" : flux_o_list,
                     "lufs_list" : lufs_list,
                     "times_list" : times_list
                 },
@@ -150,5 +152,5 @@ class Processor:
             return json.dumps(json_data)        
             
         except Exception as e:
-            print("Error in analyze_to_json {e}")
+            print(f"Error in analyze_to_json {e}")
             return ""
