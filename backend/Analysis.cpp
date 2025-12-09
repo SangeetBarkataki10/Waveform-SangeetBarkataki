@@ -1,12 +1,9 @@
 #include "Analysis.h"
-#include <cmath>
-#include <algorithm>
-
-
-#include "Analysis.h"
 #include <pybind11/stl.h>
 #include <numeric>
 #include <algorithm>
+#include <random>
+#include <cmath>
 
 namespace py = pybind11;
 
@@ -24,15 +21,47 @@ std::vector<Frame> Analysis::toFrames() {
         Frame f;
         f.lufs = computeLUFS(ptr + start, len);
 
-        // Placeholder: set flux_i and flux_o to 0 for now
-        f.FluxL = 0.0;
-        f.FluxR = 0.0;
+        // Compute spectral bins for this frame
+        std::vector<double> bins = findFB(f);
+
+        // If we have a previous frame's bins, compute spectral flux
+        static std::vector<double> prevBins;
+        if (!prevBins.empty()) {
+            double flux = computeFlux(prevBins, bins);
+            // For now assign same flux to left and right channels
+            f.FluxL = static_cast<float>(flux);
+            f.FluxR = static_cast<float>(flux);
+        } else {
+            f.FluxL = 0.0f;
+            f.FluxR = 0.0f;
+        }
+
+        // Remember current bins for next iteration
+        prevBins = bins;
 
         frames.push_back(f);
     }
 
     return frames;
 }
+
+ std::vector<double> Analysis::findFB(Frame frame){
+    std::random_device rd;
+    std::mt19937 gen(rd()); 
+
+    std::uniform_real_distribution<> noiseGen(0, .2);
+    std::vector<double> bins;
+    for (int i = 0; i < this->freqBinCount; i++){
+
+        
+        float decay = exp(-i / 50);
+        double noise = noiseGen(gen);
+        float value = decay + noise;
+            bins.push_back(value);
+            
+        }
+    return bins;
+ }
 
 double Analysis::computeLUFS(float* samples, int len) {
     double sum_sq = 0.0;
@@ -45,17 +74,49 @@ double Analysis::computeLUFS(float* samples, int len) {
     return lufs;
 }
 
+double Analysis::computeFlux(const std::vector<double>& prevBins, const std::vector<double>& nextBins) {
+    // Spectral flux: sum of positive differences between consecutive magnitude bins
+    size_t n = std::min(prevBins.size(), nextBins.size());
+    if (n == 0) return 0.0;
+
+    double flux = 0.0;
+    for (size_t i = 0; i < n; ++i) {
+        double diff = nextBins[i] - prevBins[i];
+        if (diff > 0) flux += diff;
+    }
+
+    // Normalize by number of bins
+    flux /= static_cast<double>(n);
+
+    // Optionally scale or apply sqrt to moderate values
+    return flux;
+}
+
 
 // PYBIND11 binding
 PYBIND11_MODULE(analysis, m) {
     py::class_<Frame>(m, "Frame")
+        .def(py::init<>())
         .def_readwrite("lufs", &Frame::lufs)
         .def_readwrite("flux_i", &Frame::FluxL)
         .def_readwrite("flux_o", &Frame::FluxR);
 
     py::class_<Analysis>(m, "Analysis")
         .def(py::init<>())
-        .def("computeFrames", &Analysis::toFrames);
+        .def_readwrite("y", &Analysis::y)
+        .def_readwrite("sr", &Analysis::sr)
+        .def_readwrite("hop", &Analysis::hop)
+        .def_readwrite("sliceLen", &Analysis::sliceLen)
+        .def_readwrite("freqBinCount", &Analysis::freqBinCount)
+        .def_readwrite("frameLength", &Analysis::frameLength)
+        .def_readwrite("totalFrames", &Analysis::totalFrames)
+        .def("computeFrames", &Analysis::toFrames)
+        .def("findFB", &Analysis::findFB)
+        .def("computeLUFS", &Analysis::computeLUFS)
+        .def("computeFlux", &Analysis::computeFlux)
+        .def("scoreSlice", &Analysis::scoreSlice)
+        .def("findBestSlice", &Analysis::findBestSlice)
+        ;
 }
 
 

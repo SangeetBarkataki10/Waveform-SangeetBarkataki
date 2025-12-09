@@ -34,7 +34,7 @@ class Analysis{
 
         double computeLUFS(float* samples, int len);
 
-        // double computeFlux(Frame prev, Frame next);
+        double computeFlux(const std::vector<double>& prevBins, const std::vector<double>& nextBins);
 
         float scoreSlice(std::vector<Frame> i);
 
