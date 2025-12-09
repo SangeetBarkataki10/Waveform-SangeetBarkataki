@@ -8,7 +8,8 @@
 namespace py = pybind11;
 
 std::vector<Frame> Analysis::toFrames() {
-    auto buf = y.request();
+    if (!y) return {};
+    auto buf = y->request();
     float* ptr = static_cast<float*>(buf.ptr);
     int total_samples = buf.shape[0];
 
@@ -71,6 +72,7 @@ double Analysis::computeLUFS(float* samples, int len) {
     double rms = sum_sq / len;
 
     double lufs = -0.691 + 10.0 * std::log10(rms + 1e-12);
+
     return lufs;
 }
 
@@ -92,6 +94,16 @@ double Analysis::computeFlux(const std::vector<double>& prevBins, const std::vec
     return flux;
 }
 
+// setter/getter implementations
+void Analysis::setY(py::array_t<float> arr) {
+    y = std::make_shared<py::array_t<float>>(arr);
+}
+
+py::array_t<float> Analysis::getY() const {
+    if (y) return *y;
+    return py::array_t<float>();
+}
+
 
 // PYBIND11 binding
 PYBIND11_MODULE(analysis, m) {
@@ -103,7 +115,8 @@ PYBIND11_MODULE(analysis, m) {
 
     py::class_<Analysis>(m, "Analysis")
         .def(py::init<>())
-        .def_readwrite("y", &Analysis::y)
+        .def("setY", &Analysis::setY)
+        .def("getY", &Analysis::getY)
         .def_readwrite("sr", &Analysis::sr)
         .def_readwrite("hop", &Analysis::hop)
         .def_readwrite("sliceLen", &Analysis::sliceLen)
