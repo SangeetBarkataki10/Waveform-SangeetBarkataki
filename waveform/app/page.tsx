@@ -11,15 +11,18 @@ import CTA from "./components/CTA";
 import MasterButton from "./components/MasterButton";
 import Uploader from "./components/Uploader";
 import About from "./components/About";
+import ErrorMessage from "./components/ErrorMessage";
+import { useState } from "react";
 
 function App() {
+  const [Error, setError] = useState<String | null> (null);
   return (
     <div className="flex min-h-screen flex-col items-center">
       <Header />
 
       <main className="mt-15 mb-15 flex w-[40%] flex-1 flex-col items-center justify-start gap-5">
         <Logo img={LogoImage} />
-        <About />
+        {Error === null ? <About /> : <ErrorMessage message={Error} />}
         <CTA />
       </main>
       <Footer />
