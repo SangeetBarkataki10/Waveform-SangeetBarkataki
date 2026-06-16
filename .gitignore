@@ -1,0 +1,26 @@
+# Ignore Python virtual environments
+backend/.venv/
+
+# Ignore Python bytecode and caches
+**/__pycache__/
+*.py[cod]
+*$py.class
+**/.pytest_cache/
+
+# Ignore CMake and build artifacts
+backend/build/
+backend/CMakeFiles/
+backend/CMakeCache.txt
+backend/Makefile
+backend/*.cmake
+backend/*.so
+backend/*.dylib
+backend/*.dll
+backend/*.exe
+backend/*.o
+backend/*.obj
+backend/*.ipch
+
+# Ignore editor and OS files
+.vscode/
+.DS_Store

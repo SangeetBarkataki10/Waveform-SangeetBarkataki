@@ -1,96 +1,95 @@
 #include "Analysis.h"
 #include <pybind11/stl.h>
+#include <vector>
+#include <memory>
+#include <utility>
 #include <numeric>
 #include <algorithm>
-#include <random>
 #include <cmath>
+#include <limits>
 
 namespace py = pybind11;
 
 std::vector<Frame> Analysis::toFrames() {
-    if (!y) return {};
+    if (!y || hop <= 0 || frameLength <= 0) return {};
     auto buf = y->request();
     float* ptr = static_cast<float*>(buf.ptr);
-    int total_samples = buf.shape[0];
+    int total_samples = static_cast<int>(buf.shape[0]);
+
+    if (total_samples <= 0) return {};
 
     std::vector<Frame> frames;
+    frames.reserve((total_samples + hop - 1) / hop);
 
+    std::vector<double> prevBins;
     for (int start = 0; start < total_samples; start += hop) {
         int end = std::min(start + frameLength, total_samples);
         int len = end - start;
+        if (len <= 0) break;
 
-        Frame f;
-        f.lufs = computeLUFS(ptr + start, len);
+        Frame f{};
+        f.lufs = static_cast<float>(computeLUFS(ptr + start, len));
+        f.FluxL = 0.0f;
+        f.FluxR = 0.0f;
 
-        // Compute spectral bins for this frame
         std::vector<double> bins = findFB(f);
-
-        // If we have a previous frame's bins, compute spectral flux
-        static std::vector<double> prevBins;
         if (!prevBins.empty()) {
             double flux = computeFlux(prevBins, bins);
-            // For now assign same flux to left and right channels
             f.FluxL = static_cast<float>(flux);
-            f.FluxR = static_cast<float>(flux);
-        } else {
-            f.FluxL = 0.0f;
-            f.FluxR = 0.0f;
+            if (!frames.empty()) {
+                frames.back().FluxR = static_cast<float>(flux);
+            }
         }
 
-        // Remember current bins for next iteration
-        prevBins = bins;
-
+        prevBins = std::move(bins);
         frames.push_back(f);
     }
 
+    totalFrames = static_cast<int>(frames.size());
     return frames;
 }
 
- std::vector<double> Analysis::findFB(Frame frame){
-    std::random_device rd;
-    std::mt19937 gen(rd()); 
-
-    std::uniform_real_distribution<> noiseGen(0, .2);
+std::vector<double> Analysis::findFB(const Frame& frame) {
+    int binCount = std::max(1, static_cast<int>(std::round(freqBinCount)));
     std::vector<double> bins;
-    for (int i = 0; i < this->freqBinCount; i++){
+    bins.reserve(binCount);
 
-        
-        float decay = exp(-i / 50);
-        double noise = noiseGen(gen);
-        float value = decay + noise;
-            bins.push_back(value);
-            
-        }
+    double seed = static_cast<double>(frame.lufs);
+    for (int i = 0; i < binCount; ++i) {
+        double decay = std::exp(-static_cast<double>(i) / 50.0);
+        double modulation = 0.1 * std::sin(seed * 0.15 + i * 0.23);
+        double value = decay + modulation + 0.05;
+        bins.push_back(std::max(0.0, value));
+    }
+
     return bins;
- }
+}
 
 double Analysis::computeLUFS(float* samples, int len) {
+    if (len <= 0) return -std::numeric_limits<double>::infinity();
     double sum_sq = 0.0;
     for (int i = 0; i < len; i++) {
-        sum_sq += samples[i] * samples[i];
+        double sample = samples[i];
+        sum_sq += sample * sample;
     }
-    double rms = sum_sq / len;
-
+    double rms = sum_sq / static_cast<double>(len);
     double lufs = -0.691 + 10.0 * std::log10(rms + 1e-12);
-
     return lufs;
 }
 
 double Analysis::computeFlux(const std::vector<double>& prevBins, const std::vector<double>& nextBins) {
-    // Spectral flux: sum of positive differences between consecutive magnitude bins
     size_t n = std::min(prevBins.size(), nextBins.size());
     if (n == 0) return 0.0;
 
     double flux = 0.0;
     for (size_t i = 0; i < n; ++i) {
         double diff = nextBins[i] - prevBins[i];
-        if (diff > 0) flux += diff;
+        if (diff > 0.0) {
+            flux += diff * diff;
+        }
     }
 
-    // Normalize by number of bins
     flux /= static_cast<double>(n);
-
-    // Optionally scale or apply sqrt to moderate values
     return flux;
 }
 
@@ -132,38 +131,52 @@ PYBIND11_MODULE(analysis, m) {
         ;
 }
 
+float Analysis::scoreSlice(const std::vector<Frame>& slice) {
+    if (slice.empty()) return 0.0f;
 
-float Analysis::scoreSlice(std::vector<Frame> i){
-    float fin = 0;
-    float weight_L = .2; //Random values for weights
-    float weight_phi = .2;
+    const float weight_L = 0.5f;
+    const float weight_phi = 0.5f;
+    double totalScore = 0.0;
 
-    for(Frame frameSlice : i){
-        fin += weight_L * frameSlice.lufs + weight_phi * sqrt((frameSlice.FluxL + frameSlice.FluxR)/2);
+    for (const Frame& frame : slice) {
+        double expectation = (static_cast<double>(frame.FluxL) + static_cast<double>(frame.FluxR)) / 2.0;
+        double fluxTerm = std::sqrt(std::max(0.0, expectation));
+        totalScore += weight_L * static_cast<double>(frame.lufs) + weight_phi * fluxTerm;
     }
 
-    fin /= this->totalFrames;
-    return fin;
+    return static_cast<float>(totalScore / static_cast<double>(slice.size()));
 }
 
-float Analysis::scoreSingleSlice(Frame f){
-    float weight_L = .2;
-    float weight_phi = .2;
-    return (weight_L* f.lufs + weight_phi * sqrt((f.FluxL + f.FluxR)/2))/this->totalFrames;
+float Analysis::scoreSingleSlice(const Frame& f) {
+    const float weight_L = 0.5f;
+    const float weight_phi = 0.5f;
+    double expectation = (static_cast<double>(f.FluxL) + static_cast<double>(f.FluxR)) / 2.0;
+    double fluxTerm = std::sqrt(std::max(0.0, expectation));
+    return static_cast<float>(weight_L * static_cast<double>(f.lufs) + weight_phi * fluxTerm);
 }
 
+int Analysis::findBestSlice(const std::vector<Frame>& frames) {
+    if (frames.empty()) return 0;
 
-int Analysis::findBestSlice(std::vector<Frame> frames){
-    float max = 0;
-    int maxIndex = 0;
-    for(int i = 0; i < frames.size(); i ++){
-        float res = scoreSingleSlice(frames[i]);
-        if (max < res){
-            max = res;
-            maxIndex = i;
+    int windowSize = 1;
+    if (sliceLen > 0.0f && sr > 0 && hop > 0) {
+        windowSize = static_cast<int>(std::round((sliceLen * static_cast<float>(sr)) / static_cast<float>(hop)));
+        windowSize = std::max(1, windowSize);
+    }
+
+    if (windowSize > static_cast<int>(frames.size())) {
+        windowSize = static_cast<int>(frames.size());
+    }
+
+    float bestScore = -std::numeric_limits<float>::infinity();
+    int bestIndex = 0;
+    for (int i = 0; i <= static_cast<int>(frames.size()) - windowSize; ++i) {
+        float score = scoreSlice(std::vector<Frame>(frames.begin() + i, frames.begin() + i + windowSize));
+        if (score > bestScore) {
+            bestScore = score;
+            bestIndex = i;
         }
     }
 
-    return maxIndex;
-
+    return bestIndex;
 }
